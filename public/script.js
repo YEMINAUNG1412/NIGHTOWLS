@@ -75,4 +75,20 @@ exploreBtn.addEventListener("click", () => {
 });
 
 console.log("NIGHTOWLS loaded successfully!");
+// Open Games
+gameCards.forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        const gameURL = card.dataset.url;
+
+        if (gameURL) {
+            window.location.href = gameURL;
+        } else {
+            alert("This game is coming soon!");
+        }
+
+    });
+
+});
 

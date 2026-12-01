@@ -1,0 +1,178 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0c0e18;
+    color: #f1f5f9;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    background: #151827;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #292c40;
+}
+
+header a {
+    color: #a78bfa;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+header span {
+    color: #959bb5;
+    font-size: 13px;
+}
+
+.game-container {
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 36px;
+    letter-spacing: 4px;
+}
+
+.subtitle {
+    color: #959bb5;
+    margin-top: 10px;
+}
+
+/* Scoreboard */
+.scoreboard {
+    display: flex;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.score-box {
+    flex: 1;
+    background: #1a1d2e;
+    border: 1px solid #292c40;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.score-box p {
+    font-size: 12px;
+    color: #959bb5;
+    margin-bottom: 10px;
+}
+
+#scoreX {
+    color: #a78bfa;
+}
+
+#scoreO {
+    color: #22d3ee;
+}
+
+#status {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* Game Board */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 330px;
+    margin: auto;
+}
+
+.cell {
+    aspect-ratio: 1 / 1;
+    background: #1a1d2e;
+    border: 2px solid #36394e;
+    border-radius: 12px;
+    color: white;
+    font-size: 55px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cell:hover:not(:disabled) {
+    background: #292440;
+    border-color: #8b5cf6;
+    transform: scale(1.03);
+}
+
+.cell.x {
+    color: #a78bfa;
+    text-shadow: 0 0 20px #8b5cf6;
+}
+
+.cell.o {
+    color: #22d3ee;
+    text-shadow: 0 0 20px #0891b2;
+}
+
+.cell.winner {
+    background: #163c30;
+    border-color: #4ade80;
+    box-shadow: 0 0 15px #4ade8044;
+}
+
+.cell:disabled {
+    cursor: default;
+}
+
+/* Control Buttons */
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.controls button {
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#restartBtn {
+    background: #8b5cf6;
+    border: none;
+}
+
+#restartBtn:hover {
+    background: #a78bfa;
+}
+
+#resetBtn {
+    background: transparent;
+    border: 1px solid #36394e;
+}
+
+#resetBtn:hover {
+    background: #25283d;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 25px;
+    color: #959bb5;
+    text-decoration: none;
+}
+
+.back:hover {
+    color: #a78bfa;
+}
