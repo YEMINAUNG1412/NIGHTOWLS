@@ -1,0 +1,276 @@
+
+/* General Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0c0e18;
+    color: #f1f5f9;
+    font-family: Arial, sans-serif;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Navigation Bar */
+.navbar {
+    height: 75px;
+    background: #151827;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 30px;
+    border-bottom: 1px solid #292c40;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #a78bfa;
+}
+
+#searchInput {
+    width: 350px;
+    padding: 12px 20px;
+    background: #222538;
+    border: 1px solid #36394e;
+    border-radius: 25px;
+    color: white;
+    outline: none;
+}
+
+#searchInput:focus {
+    border-color: #8b5cf6;
+}
+
+#profileBtn {
+    padding: 12px 22px;
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    border-radius: 10px;
+}
+
+/* Website Layout */
+.layout {
+    display: flex;
+    min-height: calc(100vh - 75px);
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background: #151827;
+    padding: 25px 15px;
+    border-right: 1px solid #292c40;
+}
+
+.sidebar button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 10px;
+    text-align: left;
+    font-size: 15px;
+    color: #b5b9cc;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.sidebar button:hover {
+    background: #25283d;
+    color: white;
+}
+
+.sidebar button.active {
+    background: #352454;
+    color: #c4b5fd;
+}
+
+/* Main Content */
+.content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+/* Hero Banner */
+.hero {
+    background: linear-gradient(
+        120deg, #4c1d95, #312e81, #172554
+    );
+    padding: 45px;
+    border-radius: 20px;
+    margin-bottom: 35px;
+}
+
+.hero p:first-child {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #c4b5fd;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #d8d5e8;
+    font-size: 16px;
+}
+
+#exploreBtn {
+    margin-top: 25px;
+    padding: 14px 25px;
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+#exploreBtn:hover {
+    background: #a78bfa;
+    transform: translateY(-3px);
+}
+
+/* Game Library */
+.games h2 {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(190px, 1fr));
+    gap: 22px;
+}
+
+/* Game Cards */
+.game-card {
+    background: #1a1d2e;
+    border: 1px solid #292c40;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.game-card:hover {
+    transform: translateY(-7px);
+    border-color: #8b5cf6;
+    box-shadow: 0 8px 25px #0005;
+}
+
+.thumbnail {
+    height: 170px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-bottom: 1px solid #292c40;
+}
+
+.thumb-tictactoe {
+    background: linear-gradient(135deg, #4338ca, #7c3aed);
+}
+
+.thumb-connectfour {
+    background: linear-gradient(135deg, #1d4ed8, #0891b2);
+}
+
+.thumb-snake {
+    background: linear-gradient(135deg, #047857, #166534);
+}
+
+.thumb-rps {
+    background: linear-gradient(135deg, #c2410c, #be123c);
+}
+
+.thumb-2048 {
+    background: linear-gradient(135deg, #b45309, #ca8a04);
+}
+
+.thumb-reaction {
+    background: linear-gradient(135deg, #7e22ce, #4338ca);
+}
+
+.game-card h3 {
+    font-size: 17px;
+    padding: 15px 15px 7px;
+}
+
+.game-card p {
+    font-size: 13px;
+    color: #959bb5;
+    padding: 0 15px 15px;
+}
+
+/* Mobile Layout */
+@media (max-width: 768px) {
+    .sidebar {
+    display: block;
+    width: 150px;
+    padding: 15px 8px;
+}
+
+    .navbar {
+        padding: 0 15px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    #searchInput {
+        width: 40%;
+        min-width: 0;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .game-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    /* Search Results */
+#noResults {
+    display: none;
+    text-align: center;
+    color: #959bb5;
+    padding: 40px;
+    font-size: 18px;
+}
+
+#games {
+    scroll-margin-top: 95px;
+}
+}
+
+

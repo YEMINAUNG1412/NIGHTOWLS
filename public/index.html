@@ -1,0 +1,119 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIGHTOWLS - The Night Is Ours</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            🦉 NIGHTOWLS
+        </div>
+
+        <input type="text" id="searchInput"
+               placeholder="Search games...">
+
+        <button id="profileBtn">Profile</button>
+    </header>
+
+    <div class="layout">
+
+        <!-- Sidebar -->
+        
+<aside class="sidebar">
+    <button class="active" data-category="all">
+        🏠 Home
+    </button>
+
+    <button data-category="multiplayer">
+        👥 Multiplayer
+    </button>
+
+    <button data-category="board">
+        🎲 Board Games
+    </button>
+
+    <button data-category="arcade">
+        🎮 Arcade
+    </button>
+
+    <button data-category="puzzle">
+        🧩 Puzzle
+    </button>
+
+    <button id="leaderboardBtn">
+        🏆 Leaderboard
+    </button>
+</aside>
+
+
+        <!-- Main Content -->
+        <main class="content">
+
+            <section class="hero">
+                <p>WELCOME TO NIGHTOWLS</p>
+                <h1>The Night Is Ours.</h1>
+                <p>Play games. Challenge friends. Have fun.</p>
+                <button id="exploreBtn">Explore Games</button>
+            </section>
+
+            <section class="games" id="games">
+
+                <h2>Popular Games 🔥</h2>
+                <p id="noResults">No games found. Try another search!</p>
+
+                <div class="game-grid">
+
+                    
+<div class="game-card" data-category="multiplayer board">
+    <div class="thumbnail thumb-tictactoe"></div>
+    <h3>Tic-Tac-Toe</h3>
+    <p>Multiplayer</p>
+</div>
+
+<div class="game-card" data-category="multiplayer board">
+    <div class="thumbnail thumb-connectfour"></div>
+    <h3>Connect Four</h3>
+    <p>Multiplayer</p>
+</div>
+
+<div class="game-card" data-category="arcade">
+    <div class="thumbnail thumb-snake"></div>
+    <h3>Snake</h3>
+    <p>Arcade</p>
+</div>
+
+<div class="game-card" data-category="multiplayer">
+    <div class="thumbnail thumb-rps"></div>
+    <h3>Rock Paper Scissors</h3>
+    <p>Multiplayer</p>
+</div>
+
+<div class="game-card" data-category="puzzle">
+    <div class="thumbnail thumb-2048"></div>
+    <h3>2048</h3>
+    <p>Puzzle</p>
+</div>
+
+<div class="game-card" data-category="multiplayer arcade">
+    <div class="thumbnail thumb-reaction"></div>
+    <h3>Reaction Duel</h3>
+    <p>Multiplayer</p>
+</div>
+
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
