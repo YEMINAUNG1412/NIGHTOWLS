@@ -57,15 +57,7 @@ programming project at SeoulTech.
 3. Run `node server.js`.
 4. Open http://localhost:3000.
 
-## AI Usage
 
-ChatGPT is used to assist with project planning,
-code generation, technical explanations and
-debugging.
-
-The developer applies the code, manages project
-files, executes commands, tests functionality
-and documents the development process.
 
 ## Project Status
 
