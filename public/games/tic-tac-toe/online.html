@@ -1,0 +1,108 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Tic-Tac-Toe | NIGHTOWLS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="/">🦉 NIGHTOWLS</a>
+        <span>Online Multiplayer</span>
+    </header>
+
+    <main class="game-container">
+
+        <h1>TIC-TAC-TOE</h1>
+        <p class="subtitle">Challenge your friends anywhere.</p>
+
+        <div class="mode-menu">
+            <a href="./" class="mode-btn">Local Multiplayer</a>
+            <a href="online.html" class="mode-btn selected">Play Online</a>
+        </div>
+
+        <!-- Multiplayer Lobby -->
+        <section id="lobby" class="online-panel">
+
+            <h2>Create a Room</h2>
+            <p>Invite your friend using a private room code.</p>
+
+            <button id="createRoomBtn">Create Room</button>
+
+            <hr>
+
+            <h2>Join a Room</h2>
+
+            <input type="text"
+                   id="roomInput"
+                   placeholder="Enter room code"
+                   maxlength="6">
+
+            <button id="joinRoomBtn">Join Room</button>
+
+            <p id="roomMessage"></p>
+
+        </section>
+
+        <!-- Online Game -->
+        <section id="onlineGame" hidden>
+
+            <div class="online-panel">
+                <p>ROOM CODE</p>
+                <h2 id="roomCode">------</h2>
+
+                <button id="copyCodeBtn">Copy Room Code</button>
+
+                <p id="playerSymbol"></p>
+            </div>
+
+            <div class="scoreboard">
+
+                <div class="score-box">
+                    <p>PLAYER X</p>
+                    <h2 id="scoreX">0</h2>
+                </div>
+
+                <div class="score-box">
+                    <p>DRAWS</p>
+                    <h2 id="scoreDraw">0</h2>
+                </div>
+
+                <div class="score-box">
+                    <p>PLAYER O</p>
+                    <h2 id="scoreO">0</h2>
+                </div>
+
+            </div>
+
+            <h2 id="status">Waiting for opponent...</h2>
+
+            <div class="board">
+                <button class="cell" data-index="0"></button>
+                <button class="cell" data-index="1"></button>
+                <button class="cell" data-index="2"></button>
+                <button class="cell" data-index="3"></button>
+                <button class="cell" data-index="4"></button>
+                <button class="cell" data-index="5"></button>
+                <button class="cell" data-index="6"></button>
+                <button class="cell" data-index="7"></button>
+                <button class="cell" data-index="8"></button>
+            </div>
+
+            <div class="controls">
+                <button id="restartBtn">Play Again</button>
+                <button id="leaveRoomBtn">Leave Room</button>
+            </div>
+
+        </section>
+
+        <a class="back" href="/">← Back to Games</a>
+
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="online.js"></script>
+
+</body>
+</html>

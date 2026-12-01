@@ -176,3 +176,129 @@ h1 {
 .back:hover {
     color: #a78bfa;
 }
+
+/* Game Mode Selection */
+.mode-menu {
+    display: flex;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.mode-btn {
+    flex: 1;
+    padding: 14px 8px;
+    background: #1a1d2e;
+    border: 1px solid #36394e;
+    border-radius: 10px;
+    color: #959bb5;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.mode-btn:hover {
+    border-color: #8b5cf6;
+    color: white;
+}
+
+.mode-btn.selected {
+    background: #54329b;
+    border-color: #a78bfa;
+    color: white;
+}
+
+/* Online Multiplayer Lobby */
+.online-panel {
+    background: #1a1d2e;
+    border: 1px solid #36394e;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+.online-panel h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.online-panel p {
+    color: #959bb5;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.online-panel button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #8b5cf6;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.online-panel button:hover {
+    filter: brightness(1.2);
+}
+
+.online-panel hr {
+    border: none;
+    border-top: 1px solid #36394e;
+    margin: 25px 0;
+}
+
+#roomInput {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    background: #0c0e18;
+    border: 1px solid #36394e;
+    border-radius: 10px;
+    color: white;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 16px;
+    outline: none;
+}
+
+#roomInput:focus {
+    border-color: #a78bfa;
+}
+
+#joinRoomBtn {
+    background: #0891b2;
+}
+
+#roomMessage {
+    margin-top: 15px;
+    color: #f87171;
+}
+
+#roomCode {
+    font-size: 36px;
+    letter-spacing: 8px;
+    color: #a78bfa;
+    margin: 10px 0;
+}
+
+#playerSymbol {
+    margin-top: 15px;
+    color: #22d3ee;
+}
+
+#leaveRoomBtn {
+    background: #991b1b;
+    border: none;
+}
+
+#leaveRoomBtn:hover {
+    background: #b91c1c;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
