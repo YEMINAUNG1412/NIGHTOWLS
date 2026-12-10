@@ -1,0 +1,546 @@
+
+:root {
+    color-scheme: dark;
+
+    --bg: #0c0e18;
+    --panel: #1a1d2e;
+    --edge: #30334a;
+    --violet: #a78bfa;
+    --cyan: #46d2eb;
+    --red: #f4567a;
+    --muted: #a5adc4;
+
+    font: 15px/1.5 system-ui, -apple-system,
+          BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    color: #f1f5f9;
+    background: var(--bg);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(
+        ellipse at 55% 0%,
+        #221b38 0%,
+        var(--bg) 55%
+    );
+    min-height: 100vh;
+}
+
+main {
+    max-width: 1280px;
+    margin: auto;
+    padding: 18px 24px;
+}
+
+/* Navigation */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--edge);
+    padding-bottom: 14px;
+}
+
+nav > div {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    font-weight: 850;
+    letter-spacing: .15em;
+    color: var(--violet);
+    text-decoration: none;
+}
+
+/* Buttons */
+
+button {
+    font: inherit;
+    color: inherit;
+    background: #22253a;
+    border: 1px solid #393b54;
+    border-radius: 8px;
+    padding: 9px 13px;
+    cursor: pointer;
+    transition: background .12s, border-color .12s;
+}
+
+button:hover:not(:disabled) {
+    background: #373052;
+    border-color: var(--violet);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--violet);
+    outline-offset: 2px;
+}
+
+button:disabled {
+    opacity: .42;
+    cursor: not-allowed;
+}
+
+.primary {
+    background: #7950d8;
+    border-color: #a78bfa;
+    font-weight: 800;
+    width: 100%;
+    margin-top: 12px;
+}
+
+.primary:hover:not(:disabled) {
+    background: #956cf0;
+}
+
+/* Game Title */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 24px 0 20px;
+}
+
+h1 {
+    font-size: clamp(24px, 4vw, 40px);
+    letter-spacing: -.04em;
+    margin: 4px 0;
+    line-height: 1.15;
+}
+
+h1 span {
+    font-size: .58em;
+    color: var(--violet);
+    letter-spacing: .07em;
+}
+
+p {
+    margin: 6px 0 12px;
+}
+
+header p,
+.muted,
+footer {
+    color: var(--muted);
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .13em;
+    color: var(--violet);
+    margin-bottom: 7px;
+}
+
+/* Battle Setup Menu */
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.setupgrid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 32px;
+}
+
+h2 {
+    font-size: 17px;
+    margin: 0 0 16px;
+}
+
+#maps {
+    display: grid;
+    gap: 10px;
+}
+
+.mapchoice {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    text-align: left;
+    width: 100%;
+    padding: 10px;
+}
+
+.mapchoice svg {
+    width: 110px;
+    flex-shrink: 0;
+}
+
+.mapchoice small {
+    display: block;
+    color: var(--muted);
+}
+
+.active {
+    border-color: var(--violet);
+    background: #352852;
+}
+
+#levels {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+/* Battlefield Layout */
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 16px;
+    align-items: start;
+}
+
+.boardwrap {
+    min-width: 0;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    border: 1px solid #49556b;
+    border-radius: 9px;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: 0 14px 45px #0005;
+}
+
+/* Battlefield Tiles */
+
+.tile {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    aspect-ratio: 1;
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border-right: 1px solid #10182355;
+    border-bottom: 1px solid #10182355;
+    background: #304746;
+}
+
+.tile:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+.tile:hover:not(:disabled) {
+    filter: brightness(1.17);
+    background-color: inherit;
+}
+
+/* Terrain Types */
+
+/* Grass and Forest */
+.tile.G.alt,
+.tile.F.alt {
+    background: #293f3e;
+}
+
+.tile.F {
+    background: #304746;
+}
+
+/* Water */
+.tile.W {
+    background: #192c4f;
+}
+
+/* Road */
+.tile.R {
+    background: #424556;
+}
+
+/* Bridge */
+.tile.B {
+    background: #64546a;
+}
+
+.tile > svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* Movement and Attack Highlights */
+
+.tile.reachable:after,
+.tile.target:after,
+.tile.selected:after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border: 2px solid var(--violet);
+    background: #8b5cf630;
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+.tile.target:after {
+    border-color: var(--red);
+    background: transparent;
+}
+
+.tile.selected:after {
+    border-color: #e9d5ff;
+    background: transparent;
+}
+
+/* Unit Health Bars */
+
+.tile .health {
+    position: absolute;
+    left: 17%;
+    right: 17%;
+    top: 4%;
+    height: 7%;
+    min-height: 3px;
+    background: #0c0e18;
+    border-radius: 5px;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.health i {
+    display: block;
+    height: 100%;
+    background: #86efac;
+}
+
+/* Unit Experience and Rank */
+
+.tile .ranks {
+    position: absolute;
+    left: 6%;
+    bottom: 4%;
+    color: #ffd35c;
+    font-size: clamp(8px, 1.2vw, 14px);
+    font-weight: 900;
+    line-height: 1;
+    z-index: 2;
+}
+
+.tile .done {
+    position: absolute;
+    right: 7%;
+    bottom: 7%;
+    width: 8%;
+    aspect-ratio: 1;
+    background: #e2e8f0;
+    border-radius: 100%;
+}
+
+/* Combat Damage Animation */
+
+.tile .damage {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    z-index: 4;
+    font-weight: 900;
+    color: #f5d0fe;
+    text-shadow: 0 1px 4px #000;
+    animation: hit .85s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes hit {
+    0% {
+        transform: translateY(8px);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-25px);
+        opacity: 0;
+    }
+}
+
+/* Battlefield Legend */
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 10px 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.friendly {
+    color: var(--cyan);
+}
+
+.hostile {
+    color: var(--red);
+}
+
+.purple {
+    color: var(--violet);
+}
+
+/* Command Panel */
+
+.funds {
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.income {
+    color: #86efac;
+    margin-bottom: 8px;
+}
+
+.turn {
+    font-weight: 800;
+    color: var(--violet);
+    border: 1px solid #544276;
+    border-radius: 9px;
+    padding: 10px 14px;
+    white-space: nowrap;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--edge);
+    margin: 13px 0;
+}
+
+/* Selected Unit Information */
+
+.selection {
+    min-height: 88px;
+    font-size: 14px;
+}
+
+.selection strong {
+    font-size: 18px;
+}
+
+.preview {
+    font-size: 12px;
+    color: #e9d5ff;
+    min-height: 19px;
+}
+
+/* Reinforcement Buttons */
+
+#recruit {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+}
+
+#recruit button {
+    font-size: 13px;
+    padding: 8px 4px;
+}
+
+#recruit small {
+    display: block;
+    color: #c4b5fd;
+}
+
+/* System Messages */
+
+.status {
+    background: #151827;
+    border: 1px solid var(--edge);
+    padding: 10px 14px;
+    border-radius: 8px;
+    min-height: 45px;
+}
+
+.status b {
+    color: var(--violet);
+    font-size: 11px;
+    letter-spacing: .1em;
+    margin-right: 10px;
+}
+
+footer {
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* Victory and Defeat Screen */
+
+#result {
+    position: fixed;
+    inset: 0;
+    background: #070914d9;
+    display: grid;
+    place-items: center;
+    z-index: 10;
+    padding: 20px;
+}
+
+#result > .panel {
+    width: min(420px, 100%);
+    text-align: center;
+    padding: 30px;
+}
+
+#resultMenu {
+    margin-top: 10px;
+    width: 100%;
+}
+
+/* Responsive Mobile Layout */
+
+@media (max-width: 850px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    aside.panel {
+        display: block;
+    }
+
+    .setupgrid {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    nav {
+        align-items: flex-start;
+    }
+
+    nav button {
+        font-size: 12px;
+        padding: 6px 8px;
+    }
+
+    .tile .ranks {
+        font-size: 10px;
+    }
+}

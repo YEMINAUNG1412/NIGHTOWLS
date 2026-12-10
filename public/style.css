@@ -272,5 +272,15 @@ button {
     scroll-margin-top: 95px;
 }
 }
+/* SMOL WARS Thumbnail */
 
+.thumb-smolwars {
+    background-image: url("/assets/images/thumbnails/smol-wars-thumbnail.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+[hidden] {
+    display: none !important;
+}
 

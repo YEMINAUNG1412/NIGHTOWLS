@@ -1,0 +1,59 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect Four | NIGHTOWLS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="/">🦉 NIGHTOWLS</a>
+        <span>Local Multiplayer</span>
+    </header>
+
+    <main class="game-container">
+
+        <h1>CONNECT FOUR</h1>
+        <p class="subtitle">Four in a row. One winner.</p>
+
+        <div class="scoreboard">
+
+            <div class="score-box">
+                <p>🔴 PLAYER 1</p>
+                <h2 id="scoreRed">0</h2>
+            </div>
+
+            <div class="score-box">
+                <p>DRAWS</p>
+                <h2 id="scoreDraw">0</h2>
+            </div>
+
+            <div class="score-box">
+                <p>🟡 PLAYER 2</p>
+                <h2 id="scoreYellow">0</h2>
+            </div>
+
+        </div>
+
+        <h2 id="status">Red Player's turn</h2>
+
+        <div id="board" class="board"></div>
+
+        <p class="instruction">
+            Click any column to drop your disc.
+        </p>
+
+        <div class="controls">
+            <button id="restartBtn">Play Again</button>
+            <button id="resetBtn">Reset Scores</button>
+        </div>
+
+        <a class="back" href="/">← Back to Games</a>
+
+    </main>
+
+    <script src="game.js"></script>
+
+</body>
+</html>

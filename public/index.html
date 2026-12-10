@@ -44,6 +44,10 @@
         🧩 Puzzle
     </button>
 
+    <button data-category="strategy">
+        ⚔️ Strategy 
+    </button>
+
     <button id="leaderboardBtn">
         🏆 Leaderboard
     </button>
@@ -63,7 +67,7 @@
             <section class="games" id="games">
 
                 <h2>Popular Games 🔥</h2>
-                <p id="noResults">No games found. Try another search!</p>
+                <p id="noResults" hidden>No games found. Try another search!</p>
 
                 <div class="game-grid">
 
@@ -76,11 +80,27 @@
     <p>Local Multiplayer</p>
 </div>
 
-<div class="game-card" data-category="multiplayer board">
+<div class="game-card"
+     data-category="multiplayer board"
+     data-url="/games/connect-four/">
     <div class="thumbnail thumb-connectfour"></div>
     <h3>Connect Four</h3>
-    <p>Multiplayer</p>
+    <p>Local Multiplayer</p>
 </div>
+
+
+<div class="game-card"
+     data-category="strategy"
+     data-url="/games/smol-wars/">
+
+    <div class="thumbnail thumb-smolwars"></div>
+
+    <h3>SMOL WARS: NIGHT OPS</h3>
+
+    <p>Single Player · Tactical Strategy</p>
+
+</div>
+
 
 <div class="game-card" data-category="arcade">
     <div class="thumbnail thumb-snake"></div>

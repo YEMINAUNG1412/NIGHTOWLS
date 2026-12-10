@@ -1,0 +1,177 @@
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SMOL WARS: NIGHT OPS | NIGHTOWLS</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script defer src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+
+    <script defer src="game.js"></script>
+</head>
+
+<body>
+
+<main>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="/" class="brand">◈ NIGHTOWLS</a>
+
+        <div>
+            <button id="sound">SFX ON</button>
+            <button id="full">Fullscreen</button>
+            <button id="menu" hidden>Battle menu</button>
+        </div>
+    </nav>
+
+    <!-- Game Title -->
+    <header>
+        <div>
+            <div class="eyebrow">
+                NIGHTOWLS // TACTICAL SERIES
+            </div>
+
+            <h1>SMOL WARS <span>NIGHT OPS</span></h1>
+
+            <p>The night is your battlefield.</p>
+        </div>
+
+        <div id="turn" class="turn" hidden></div>
+    </header>
+
+    <!-- Battle Setup Menu -->
+    <section id="setup" class="panel">
+
+        <p id="loading" role="status">
+            Loading Python battle engine…
+            Internet connection required on first load.
+        </p>
+
+        <div id="options" hidden>
+
+            <div class="setupgrid">
+
+                <div>
+                    <h2>01 / Select battlefield</h2>
+                    <div id="maps"></div>
+                </div>
+
+                <div>
+                    <h2>02 / Difficulty</h2>
+                    <div id="levels"></div>
+
+                    <p id="difficultyText" class="muted"></p>
+
+                    <p>
+                        Capture outposts, recruit units and capture
+                        the enemy HQ or eliminate its army.
+                        Use cover and protect veteran troops.
+                    </p>
+
+                    <button id="start" class="primary">
+                        START BATTLE →
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Main Battlefield -->
+    <section id="battle" hidden>
+
+        <div class="layout">
+
+            <div class="boardwrap">
+
+                <div id="board" aria-label="Battlefield"></div>
+
+                <div class="legend">
+                    <span class="friendly">● Friendly</span>
+                    <span class="hostile">● Enemy</span>
+                    <span>◆ Outpost</span>
+                    <span class="purple">▧ Reachable</span>
+                </div>
+
+            </div>
+
+            <!-- Command Panel -->
+            <aside class="panel">
+
+                <div id="side" class="eyebrow"></div>
+
+                <div class="muted">CREDITS</div>
+
+                <div id="funds" class="funds"></div>
+                <div id="income" class="income"></div>
+                <div id="counts" class="muted"></div>
+
+                <hr>
+
+                <!-- Unit Information -->
+                <div class="eyebrow">SELECTED UNIT</div>
+
+                <div id="selection" class="selection"></div>
+                <div id="preview" class="preview"></div>
+
+                <hr>
+
+                <!-- Unit Recruitment -->
+                <div class="eyebrow">REINFORCEMENTS</div>
+
+                <div id="recruit"></div>
+
+                <button id="end" class="primary">
+                    END TURN →
+                </button>
+
+            </aside>
+
+        </div>
+
+        <!-- Battle Messages -->
+        <div class="status" role="status">
+            <b>SYSTEM</b>
+            <span id="message"></span>
+        </div>
+
+    </section>
+
+    <!-- Victory / Defeat Screen -->
+    <div id="result" hidden>
+
+        <div class="panel">
+
+            <h2 id="resultTitle"></h2>
+            <p id="resultMessage"></p>
+
+            <button id="replay" class="primary">
+                Replay battle
+            </button>
+
+            <button id="resultMenu">
+                Battle menu
+            </button>
+
+        </div>
+
+    </div>
+
+    <footer>
+        Single-player tactical strategy •
+        Python engine / HTML + CSS interface •
+        M: sound • Esc: menu
+    </footer>
+
+</main>
+
+</body>
+
+</html>

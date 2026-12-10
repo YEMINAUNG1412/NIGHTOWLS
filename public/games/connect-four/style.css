@@ -1,0 +1,252 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0c0e18;
+    color: #f1f5f9;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    background: #151827;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #292c40;
+}
+
+header a {
+    color: #a78bfa;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+header span {
+    color: #959bb5;
+    font-size: 13px;
+}
+
+.game-container {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 36px;
+    letter-spacing: 4px;
+}
+
+.subtitle {
+    color: #959bb5;
+    margin-top: 10px;
+}
+
+/* Scoreboard */
+.scoreboard {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.score-box {
+    flex: 1;
+    background: #1a1d2e;
+    border: 1px solid #36394e;
+    border-radius: 12px;
+    padding: 15px 5px;
+}
+
+.score-box p {
+    color: #959bb5;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+#scoreRed {
+    color: #ef4444;
+}
+
+#scoreYellow {
+    color: #facc15;
+}
+
+#status {
+    margin-bottom: 20px;
+    font-size: 20px;
+    color: #ef4444;
+}
+
+/* Connect Four Board */
+.board {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    background: #292445;
+    border: 2px solid #8b5cf6;
+    border-radius: 16px;
+    padding: 12px;
+    overflow: hidden;
+}
+
+.cell {
+    aspect-ratio: 1 / 1;
+    background: #10121f;
+    border: 1px solid #373151;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    min-width: 0;
+}
+
+.cell:hover:not(:disabled) {
+    border-color: #a78bfa;
+    box-shadow: 0 0 10px #8b5cf655;
+}
+
+/* Player Discs */
+.disc {
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.disc.red {
+    background: radial-gradient(
+        circle at 35% 30%,
+        #fca5a5,
+        #ef4444 45%,
+        #991b1b
+    );
+}
+
+.disc.yellow {
+    background: radial-gradient(
+        circle at 35% 30%,
+        #fef08a,
+        #facc15 45%,
+        #ca8a04
+    );
+}
+
+/* Falling Animation */
+.disc.drop {
+    animation: dropDisc 0.3s ease-in;
+}
+
+@keyframes dropDisc {
+    from {
+        transform: translateY(var(--drop-distance));
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* Winning Discs */
+.cell.winner {
+    border: 3px solid white;
+    box-shadow: 0 0 15px #ffffff88;
+    animation: glow 0.8s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 5px #ffffff55;
+    }
+
+    to {
+        box-shadow: 0 0 18px #ffffff;
+    }
+}
+
+.cell:disabled {
+    cursor: default;
+}
+
+.instruction {
+    margin-top: 15px;
+    color: #959bb5;
+    font-size: 13px;
+}
+
+/* Buttons */
+.controls {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.controls button {
+    flex: 1;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    color: white;
+    cursor: pointer;
+}
+
+#restartBtn {
+    background: #8b5cf6;
+    border: none;
+}
+
+#restartBtn:hover {
+    background: #a78bfa;
+}
+
+#resetBtn {
+    background: transparent;
+    border: 1px solid #36394e;
+}
+
+#resetBtn:hover {
+    background: #25283d;
+}
+
+.back {
+    display: inline-block;
+    color: #959bb5;
+    text-decoration: none;
+    margin-top: 25px;
+}
+
+.back:hover {
+    color: #a78bfa;
+}
+
+/* Mobile Layout */
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 26px;
+        letter-spacing: 2px;
+    }
+
+    header {
+        padding: 15px;
+    }
+
+    header a {
+        font-size: 18px;
+    }
+
+    .board {
+        gap: 5px;
+        padding: 8px;
+    }
+
+    .score-box p {
+        font-size: 10px;
+    }
+}
