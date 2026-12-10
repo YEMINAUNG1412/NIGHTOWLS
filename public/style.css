@@ -202,7 +202,10 @@ button {
 }
 
 .thumb-snake {
-    background: linear-gradient(135deg, #047857, #166534);
+    background-image: url("/assets/images/thumbnails/night-snake-thumbnail.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .thumb-rps {

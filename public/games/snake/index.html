@@ -1,0 +1,231 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Night Snake | NIGHTOWLS</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Main Navigation -->
+    <nav class="navbar">
+        <a href="/" class="brand">🦉 NIGHTOWLS</a>
+        <span>ARCADE SERIES</span>
+    </nav>
+
+    <!-- Main Menu -->
+    <section id="menu" class="menu">
+
+        <div class="menu-container">
+
+            <div class="eyebrow">NIGHTOWLS ORIGINAL</div>
+
+            <h1>NIGHT <span>SNAKE</span></h1>
+
+            <p class="subtitle">
+                Eat. Grow. Dominate.
+            </p>
+
+            <!-- Snake Skin Preview -->
+            <canvas id="skinPreview"
+                    width="300"
+                    height="140">
+            </canvas>
+
+            <div class="menu-panel">
+
+                <label for="nickname">YOUR NICKNAME</label>
+
+                <input type="text"
+                       id="nickname"
+                       maxlength="16"
+                       placeholder="Enter your nickname"
+                       autocomplete="off">
+
+                <h3>CHOOSE YOUR SKIN</h3>
+
+                <div id="skinSelector">
+
+                    <button class="skin active"
+                            data-color="#a78bfa"
+                            aria-label="Purple skin">
+                    </button>
+
+                    <button class="skin"
+                            data-color="#22d3ee"
+                            aria-label="Cyan skin">
+                    </button>
+
+                    <button class="skin"
+                            data-color="#4ade80"
+                            aria-label="Green skin">
+                    </button>
+
+                    <button class="skin"
+                            data-color="#f472b6"
+                            aria-label="Pink skin">
+                    </button>
+
+                    <button class="skin"
+                            data-color="#facc15"
+                            aria-label="Yellow skin">
+                    </button>
+
+                    <button class="skin"
+                            data-color="#ef4444"
+                            aria-label="Red skin">
+                    </button>
+
+                </div>
+
+                <button id="playBtn" class="primary">
+                    PLAY ARENA
+                </button>
+
+                <p class="mode-text">
+                    Single Player · AI Opponents
+                </p>
+
+                <div class="personal-best">
+                    PERSONAL BEST
+                    <strong id="highScore">0</strong>
+                </div>
+
+            </div>
+
+            <div class="instructions">
+                <span>🖱️ Mouse to steer</span>
+                <span>⚡ Space to boost</span>
+            </div>
+
+            <a href="/" class="back">
+                ← Back to NIGHTOWLS
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Main Game Arena -->
+    <section id="gameScreen" hidden>
+
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Player Statistics -->
+        <div class="hud">
+
+            <div class="stat">
+                <span>LENGTH</span>
+                <strong id="lengthValue">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>KILLS</span>
+                <strong id="killValue">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>RANK</span>
+                <strong id="rankValue">--</strong>
+            </div>
+
+        </div>
+
+        <!-- Live Leaderboard -->
+        <aside class="leaderboard">
+
+            <h3>🏆 LEADERBOARD</h3>
+
+            <div id="leaderboardList"></div>
+
+        </aside>
+
+        <!-- Minimap -->
+        <div class="minimap-container">
+
+            <canvas id="minimap"
+                    width="150"
+                    height="150">
+            </canvas>
+
+        </div>
+
+        <!-- Speed Boost -->
+        <div class="boost-container">
+
+            <span>⚡ BOOST ENERGY</span>
+
+            <div class="boost-bar">
+                <div id="boostFill"></div>
+            </div>
+
+        </div>
+
+        <!-- Arena Controls -->
+        <div class="game-controls">
+
+            <button id="boostBtn">⚡ BOOST</button>
+
+            <button id="soundBtn">🔊</button>
+
+            <button id="fullscreenBtn">⛶</button>
+
+            <button id="exitBtn">EXIT</button>
+
+        </div>
+
+    </section>
+
+    <!-- Game Over Screen -->
+    <div id="gameOver" class="overlay" hidden>
+
+        <div class="result-panel">
+
+            <div class="eyebrow">MATCH COMPLETE</div>
+
+            <h2>GAME OVER</h2>
+
+            <p id="deathMessage">
+                Your snake has been eliminated.
+            </p>
+
+            <div class="result-stats">
+
+                <div>
+                    <span>FINAL LENGTH</span>
+                    <strong id="finalLength">0</strong>
+                </div>
+
+                <div>
+                    <span>ELIMINATIONS</span>
+                    <strong id="finalKills">0</strong>
+                </div>
+
+                <div>
+                    <span>TIME SURVIVED</span>
+                    <strong id="survivalTime">0s</strong>
+                </div>
+
+            </div>
+
+            <button id="replayBtn" class="primary">
+                PLAY AGAIN
+            </button>
+
+            <button id="menuBtn">
+                MAIN MENU
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="game.js"></script>
+
+</body>
+</html>
