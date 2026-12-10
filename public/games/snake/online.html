@@ -1,0 +1,199 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Night Snake Online | NIGHTOWLS</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="brand">🦉 NIGHTOWLS</a>
+
+        <span id="connectionStatus">
+            CONNECTING...
+        </span>
+    </nav>
+
+    <section class="menu">
+
+        <div class="menu-container">
+
+            <div class="eyebrow">
+                ONLINE MULTIPLAYER
+            </div>
+
+            <h1>NIGHT <span>SNAKE</span></h1>
+
+            <p class="subtitle">
+                Compete with your friends.
+            </p>
+
+            <!-- Create or join room -->
+
+            <div id="lobbyPanel" class="menu-panel">
+
+                <label for="nickname">
+                    YOUR NICKNAME
+                </label>
+
+                <input
+                    id="nickname"
+                    type="text"
+                    maxlength="16"
+                    placeholder="Enter your nickname"
+                    autocomplete="off">
+
+                <button id="createRoomBtn" class="primary">
+                    CREATE ROOM
+                </button>
+
+                <div class="lobby-divider">
+                    OR
+                </div>
+
+                <label for="roomCode">
+                    ROOM CODE
+                </label>
+
+                <input
+                    id="roomCode"
+                    type="text"
+                    maxlength="6"
+                    placeholder="Enter room code"
+                    autocomplete="off">
+
+                <button id="joinRoomBtn" class="primary">
+                    JOIN ROOM
+                </button>
+
+                <p class="mode-text">
+                    Private rooms · Up to 8 players
+                </p>
+
+                <p id="lobbyMessage"></p>
+
+            </div>
+
+            <!-- Waiting room -->
+
+            <div id="roomPanel"
+                 class="menu-panel"
+                 hidden>
+
+                <h3>YOUR ROOM CODE</h3>
+
+                <div id="roomCodeDisplay">
+                    ------
+                </div>
+
+                <button id="copyCodeBtn" class="primary">
+                    COPY ROOM CODE
+                </button>
+
+                <h3 id="playerCount">
+                    PLAYERS (0/8)
+                </h3>
+
+                <div id="playerList"></div>
+
+                <button id="startMatchBtn"
+                        class="primary"
+                        disabled>
+
+                    START MATCH
+
+                </button>
+
+                <p id="roomStatus" class="mode-text">
+                    Waiting for players...
+                </p>
+
+                <button id="leaveRoomBtn">
+                    LEAVE ROOM
+                </button>
+
+            </div>
+
+            <a href="/games/snake/" class="back">
+                ← Back to AI Arena
+            </a>
+
+        </div>
+
+    </section>
+    <!-- Online Game Arena -->
+
+<section id="gameScreen" hidden>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <div class="hud">
+
+        <div class="stat">
+            <span>LENGTH</span>
+            <strong id="lengthValue">25</strong>
+        </div>
+
+        <div class="stat">
+            <span>KILLS</span>
+            <strong id="killValue">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>RANK</span>
+            <strong id="rankValue">--</strong>
+        </div>
+
+    </div>
+
+    <aside class="leaderboard">
+
+        <h3>🏆 LEADERBOARD</h3>
+
+        <div id="leaderboardList"></div>
+
+    </aside>
+
+    <div class="minimap-container">
+
+        <canvas id="minimap"
+                width="150"
+                height="150">
+        </canvas>
+
+    </div>
+
+    <div class="boost-container">
+
+        <span>⚡ BOOST ENERGY</span>
+
+        <div class="boost-bar">
+            <div id="boostFill"></div>
+        </div>
+
+    </div>
+
+    <div class="game-controls">
+
+        <button id="boostBtn">⚡ BOOST</button>
+
+        <button id="fullscreenBtn">⛶</button>
+
+        <button id="exitBtn">EXIT</button>
+
+    </div>
+
+</section>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="online.js"></script>
+
+</body>
+</html>

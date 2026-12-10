@@ -5,9 +5,12 @@ const http = require("http");
 const { randomInt } = require("crypto");
 const { Server } = require("socket.io");
 
+const setupSnakeMultiplayer = require("./multiplayer/snake");
+
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
+setupSnakeMultiplayer(io);
 
 const PORT = process.env.PORT || 3000;
 
