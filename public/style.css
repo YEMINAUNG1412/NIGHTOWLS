@@ -188,11 +188,17 @@ button {
 }
 
 .thumb-tictactoe {
-    background: linear-gradient(135deg, #4338ca, #7c3aed);
+    background-image: url("/assets/images/thumbnails/tic-tac-toe-thumbnail.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .thumb-connectfour {
-    background: linear-gradient(135deg, #1d4ed8, #0891b2);
+    background-image: url("/assets/images/thumbnails/connect-four-thumbnail.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .thumb-snake {
