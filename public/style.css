@@ -292,4 +292,9 @@ button {
 [hidden] {
     display: none !important;
 }
-
+.thumb-uno {
+    background-image: url("/assets/images/thumbnails/night-uno-thumbnail.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
