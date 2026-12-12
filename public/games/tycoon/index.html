@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Night Tycoon | NIGHTOWLS</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="engine.js"></script>
+    <script defer src="renderer3d.js"></script>
+    <script defer src="/socket.io/socket.io.js"></script>
+    <script defer src="game.js"></script>
+    <script defer src="online.js"></script>
+</head>
+<body>
+    <canvas id="world3d" aria-hidden="true" hidden></canvas>
+    <canvas id="board" aria-label="Isometric city game board"></canvas>
+    <header><a href="/">‹ NIGHTOWLS</a><strong>NIGHT <span>TYCOON</span></strong><div class="header-actions"><button id="sound" aria-pressed="true">♫ Sound on</button><button id="menu">☰ Menu</button></div></header>
+    <div id="players" aria-live="polite"></div>
+    <div id="round" class="round" hidden></div>
+    <main id="controls" hidden>
+        <div id="turn"></div>
+        <div id="turnClock" hidden></div>
+        <div id="diceResult" aria-live="polite"></div>
+        <div id="dice" aria-label="Dice"></div>
+        <div id="message" role="status"></div>
+        <section id="propertyCard" class="property-card" hidden aria-label="Current property"></section>
+        <div id="actions"></div>
+    </main>
+    <nav id="cameraControls" aria-label="Board camera" hidden>
+        <button id="rotateLeft" title="Rotate left">↶</button>
+        <button id="rotateRight" title="Rotate right">↷</button>
+        <button id="zoomOut" title="Zoom out">−</button>
+        <button id="zoomIn" title="Zoom in">+</button>
+        <button id="resetCamera" title="Reset camera">⌂</button>
+        <button id="viewMode">2D</button>
+    </nav>
+    <aside id="inspect" hidden></aside>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="setup">
+        <div class="eyebrow">NIGHTOWLS ORIGINALS</div>
+        <h1>NIGHT <span>TYCOON</span></h1>
+        <p>Travel the world. Build your empire.</p>
+        <label>Your name<input id="name" maxlength="16" value="Night Owl"></label>
+        <fieldset id="characters"><legend>Choose your character</legend><div id="characterChoices"></div></fieldset>
+        <label>Game mode<select id="mode"><option value="solo">VS AI</option><option value="online">Online multiplayer</option></select></label>
+        <label id="botsLabel">AI opponents<select id="bots"><option value="1">1 opponent</option><option value="2">2 opponents</option><option value="3" selected>3 opponents</option></select></label>
+        <label>Game speed<select id="speed"><option value="1">Normal</option><option value="1.5">Fast</option><option value="2">Turbo</option></select></label>
+        <label>Turn timer<select id="turnLimit"><option value="0">Unlimited</option><option value="30">30 seconds (auto-roll / continue)</option><option value="60">60 seconds (auto-roll / continue)</option></select></label>
+        <label class="check-setting"><input id="followCamera" type="checkbox" checked> Follow moving characters (3D)</label>
+        <section id="onlinePanel" hidden>
+            <p id="onlineStatus" role="status">Connecting…</p>
+            <div id="roomEntry"><button id="createRoom" type="button" class="primary">CREATE ROOM</button><label>Room code<input id="joinCode" maxlength="6" autocomplete="off" placeholder="ABC123"></label><button id="joinRoom" type="button">JOIN ROOM</button></div>
+            <div id="roomLobby" hidden><strong id="roomCode"></strong><button id="copyRoom" type="button">Copy code</button><div id="roomMembers"></div><button id="startOnline" class="primary" type="button">START MATCH</button><button id="leaveOnline" type="button">LEAVE ROOM</button></div>
+        </section>
+        <button id="start" class="primary">START GAME</button>
+        <button id="resume" hidden>Resume match</button>
+        <a href="/">Back to NIGHTOWLS</a>
+        <small>VS AI or private online rooms · 2–4 players</small>
+    </dialog>
+</body>
+</html>
